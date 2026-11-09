@@ -75,6 +75,20 @@
     {{/if}}
   </section>
 
+  {{#if conCiudad}}
+  <section class="ys-ciudad-ficha" aria-label="La Ciudad">
+    <label class="ys-campo ys-ads"><span><i class="fa-solid fa-city"></i> Adscripción</span>
+      <select name="system.ciudad.adscripcion" {{#unless editable}}disabled{{/unless}}>
+        <option value="" {{#unless system.ciudad.adscripcion}}selected{{/unless}}>Sin definir</option>
+        <option value="A" {{#if (eq system.ciudad.adscripcion "A")}}selected{{/if}}>{{ciudadA}}</option>
+        <option value="B" {{#if (eq system.ciudad.adscripcion "B")}}selected{{/if}}>{{ciudadB}}</option>
+      </select></label>
+    {{#if conDesver}}{{#if editable}}<button type="button" class="ys-estado {{#if system.ciudad.exento}}usado{{/if}}" data-action="disciplinar" data-tooltip="Simulación 12 (o una proeza con «Experto del desver»): sin penalizadores de Clivaje durante la escena"><i class="fa-solid fa-eye"></i> {{#if system.ciudad.exento}}Mirada disciplinada{{else}}Disciplinar la mirada{{/if}}</button>{{/if}}{{/if}}
+    {{#if esGM}}{{#if conErosion}}<label class="ys-campo ys-erosion" data-tooltip="Solo la ve el DJ"><span><i class="fa-solid fa-battery-quarter"></i> Erosión</span><input type="number" name="system.ciudad.erosion" value="{{system.ciudad.erosion}}" min="0"></label>{{/if}}{{/if}}
+    {{#if conDeuda}}{{#if system.ciudad.deudas.length}}<span class="ys-chip aviso" data-tooltip="El DJ lleva las deudas perceptivas">{{system.ciudad.deudas.length}} deuda{{#if (gt system.ciudad.deudas.length 1)}}s{{/if}} perceptiva{{#if (gt system.ciudad.deudas.length 1)}}s{{/if}}</span>{{/if}}{{/if}}
+  </section>
+  {{/if}}
+
   <section class="ys-estados" aria-label="Recursos de la sesión">
     <button type="button" class="ys-estado {{#if system.recuerdo.usado}}usado{{/if}}" data-action="alternar" data-campo="system.recuerdo.usado" data-tooltip="{{ayuda.recuerdo}}">
       <i class="fa-solid fa-clock-rotate-left"></i> {{textoRecuerdo}} {{#if system.recuerdo.usado}}usado{{else}}disponible{{#if recuerdoMax}}{{#if (gt recuerdoMax 1)}} ({{recuerdoUsos}}/{{recuerdoMax}}){{/if}}{{/if}}{{/if}}

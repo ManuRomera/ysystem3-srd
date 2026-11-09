@@ -225,6 +225,10 @@ export const VARIANTES = {
   capaEspada: { label: "Capa y espada", tema: "capa", conjunto: "srd", marca: "YSYSTEM 3", sub: "Capa y espada", poderes: null, pulp: false, reglas: ["duelos", "noquear", "soltarCita"] },
   ciberpunk: { label: "Ciberpunk", tema: "ciberpunk", conjunto: "srd", marca: "YSYSTEM 3", sub: "Ciberpunk", poderes: "psionica", pulp: false, reglas: ["superPunteria", "tortura"] },
   terrorContemporaneo: { label: "Terror contemporáneo", tema: "terror", conjunto: "srd", marca: "YSYSTEM 3", sub: "Terror contemporáneo", poderes: null, pulp: false, reglas: ["panicoAmpliado", "tortura"] },
+  laCiudad: {
+    label: "La ciudad y la ciudad", tema: "ciudad", conjunto: "srd", marca: "LA CIUDAD", sub: "Ysystem3", poderes: null, pulp: false,
+    reglas: ["ciudadClivaje", "ciudadVulneracion", "ciudadDesver", "ciudadDeuda", "ciudadPanico", "ciudadHuida", "ciudadProezas"]
+  },
   dungeonsYayos: {
     label: "Dungeons & Yayos", tema: "dungeons", conjunto: "dungeonsYayos", marca: "", sub: "", poderes: null, pulp: false, reglas: [],
     logo: `${RUTA}/assets/dungeons-yayos-logo.webp`
@@ -246,8 +250,21 @@ export const REGLAS_OPCIONALES = {
   panicoAmpliado: { label: "Pérdida crítica de Estabilidad", hint: "Hack del libro de Ysystem (lovecraftiano): pánico de 1 a 10 dados y Resistencia mental penalizada como la física." },
   tortura: { label: "Reglamento de tortura", hint: "SRD (opcional): mecánica de dos tiradas (Conversación e Intimidación) contra el Aplomo." },
   duelos: { label: "Subsistema de duelos", hint: "Hack del libro de Ysystem (capa y espada): estados de ventaja que se ceden en lugar de recibir el golpe." },
-  superPunteria: { label: "Superpuntería", hint: "Hack del libro de Ysystem: superar la Agilidad por 10 o más hace que el disparo alcance a un segundo oponente." }
+  superPunteria: { label: "Superpuntería", hint: "Hack del libro de Ysystem: superar la Agilidad por 10 o más hace que el disparo alcance a un segundo oponente." },
+  ...Object.fromEntries(Object.entries({
+    ciudadClivaje: { label: "La Ciudad · Tirada de Clivaje", hint: "Al empezar cada escena al aire libre el DJ tira 1D: según el nivel (1-6) las tiradas de DES y PER llevan un penalizador de −4 a +1, y 3 puntos más de penalización si el PJ está en la otra ciudad. CAR no se ve afectado." },
+    ciudadVulneracion: { label: "La Ciudad · Vulneración del desver", hint: "Mirar lo que pertenece a la otra ciudad (Entorno, Información, Observación, Oído, Rastreo, Psicología) exige antes una tirada de Simulación a 14 y después la tirada con dificultad fija (15, 12, 18 o Aplomo+5). Si falla la Simulación es una brecha: 1D, y con 1-3 interviene La Brecha." },
+    ciudadDesver: { label: "La Ciudad · Tiradas de desver", hint: "Tras cada tirada de habilidad de CAR, DES o PER en un espacio entramado se hace una tirada de Observación sin dificultad: solo cuenta la pifia, y su umbral depende del Clivaje. Se puede repetir una vez con proeza; si persiste, es una brecha." },
+    ciudadDeuda: { label: "La Ciudad · Deuda perceptiva y testigos cómplices", hint: "Quien presencia una brecha ajena supera Simulación a 10 o acumula una deuda perceptiva: se resuelve con una denuncia, una denuncia recíproca o la intervención de La Brecha. Sin resolver, el testigo pasa a ser cómplice." },
+    ciudadErosion: { label: "La Ciudad · Erosión perceptiva", hint: "Marcador privado del DJ: se acumula al final de las escenas entramadas y penaliza Simulación (3 puntos), Simulación y Observación (5) y da el defecto Fatiga de ciudad (7). Se reduce descansando en la ciudad propia. Pensado para campañas largas." },
+    ciudadProezas: { label: "La Ciudad · Proezas por interpretar el desver", hint: "Recordatorio para el DJ: premiar con una proeza al jugador que interpreta con acierto los usos sociales y el lenguaje corporal de su ciudad." },
+    ciudadPanico: { label: "La Ciudad · Pánico ante La Brecha", hint: "Cada vez que La Brecha se presenta, los PJ que puedan percibirla tiran pánico de 3D (5D si actúa directamente contra uno de ellos)." },
+    ciudadHuida: { label: "La Ciudad · Huir de La Brecha", hint: "Persecución con agentes de Agilidad 14 y Perspicacia 15, las acciones especiales Ocultación y Entorno, y la ventaja ontológica de escapar a un espacio íntegro de la ciudad propia." }
+  }).map(([k, v]) => [k, { ...v, ciudad: true }]))
 };
+
+/** Los «hacks» del paquete «La Ciudad»: se activan juntos (ajuste del paquete) o uno a uno. */
+export const HACKS_CIUDAD = Object.keys(REGLAS_OPCIONALES).filter(k => REGLAS_OPCIONALES[k].ciudad);
 
 /* ------------------------------------------------------------------ */
 /* Ayudas de acceso a la configuración                                */

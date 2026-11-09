@@ -5,7 +5,7 @@
  */
 import { ID } from "./config.mjs";
 
-const SELECTOR = "img.ys-retrato, img.ys-tc-img, img[data-lupa]";
+const SELECTOR = "img.ys-retrato, img.ys-tc-img, img[data-lupa], .journal-page-content.image img, .journal-entry-page.image img";
 const RETRASO = 220;
 
 export function registrarLupa() {

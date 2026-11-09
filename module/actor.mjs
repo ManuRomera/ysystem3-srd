@@ -10,8 +10,10 @@ import { lanzar, publicarEfecto, publicarUmbrales, publicarPersecucion, mostrar 
 import { publicar } from "./chat.mjs";
 import { pedirDatos, confirmar } from "./dialogos.mjs";
 import { arquetipoByKey, archetypeSystem, archetypeTalentItem } from "./arquetipos-data.mjs";
+import { hack, ajusteTirada, exigeDesver, tiradaDesver, vulnerar } from "./ciudad.mjs";
 
 const esc = foundry.utils.escapeHTML;
+const R_VULNERACION = ["entorno", "informacion", "observacion", "oido", "rastreo", "psicologia"];
 const n = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
 const dado = x => Math.min(3, Math.max(1, n(x, 1)));
 const objetivoActual = () => game.user.targets.first() ?? null;
@@ -164,7 +166,7 @@ export class ActorYsystem3 extends Actor {
    * Tirada de habilidad. Sin `datos` abre el diálogo; con `datos` las opciones ya vienen dadas
    * (ataques, defensa, persecución). Devuelve {mensaje, estado, resultado} o null si se cancela.
    */
-  async tirarHabilidad(clave, { dificultad, dialogo = true, datos = null, notas = [], ataque = null, atributoPoder = "" } = {}) {
+  async tirarHabilidad(clave, { dificultad, dialogo = true, datos = null, notas = [], ataque = null, atributoPoder = "", omitirDesver = false } = {}) {
     const ctx = contexto();
     const cj = ctx.conjunto;
     const etiqueta = k => (k === "magia" ? (ctx.poderes === "psionica" ? "Psiónica" : "Magia") : etiquetaHabilidad(k, cj));
@@ -207,6 +209,7 @@ export class ActorYsystem3 extends Actor {
         intro: `<p>${resumen}${pen ? ` · <b>−${pen}D por Salud</b>` : ""}${penProt ? ` · <b>−${penProt} por protecciones</b>` : ""}</p>`,
         filas: [
           { nombre: "dificultad", tipo: "num", etiqueta: "Dificultad", valor: porDefecto, min: 1, max: 40, ayuda },
+          ...(pj && hack("ciudadVulneracion") && R_VULNERACION.includes(clave) ? [{ nombre: "vulnerar", tipo: "check", etiqueta: "Mirar lo de la otra ciudad (vulnerar el desver)", valor: false, ayuda: "Antes hay que superar Simulación a 14; si falla, es una brecha. Después la dificultad es fija." }] : []),
           ...(oscuridadPosible ? [{ nombre: "oscuridad", tipo: "check", etiqueta: `Sin luz (${sig(R.modificadorOscuridad(clave, ed))} a la dificultad)`, valor: false }] : []),
           ...(profesionOk ? [{ nombre: "profesion", tipo: "check", etiqueta: `${cj.profesion}: la acción encaja (+3)`, valor: false }] : []),
           ...(pj ? [
@@ -246,22 +249,31 @@ export class ActorYsystem3 extends Actor {
     if (dobla) lista.push("Bonificador doble por talento");
     if (d.proeza && fx.proezaMas2) lista.push("«Dejadme hacerlo a mí»: +2");
     let difFinal = n(d.dificultad, porDefecto);
+    if (pj && d.vulnerar) {
+      const v = await vulnerar(this, clave, objetivo);
+      if (!v) return null;
+      if (v.dificultad) { difFinal = v.dificultad; lista.push(`Vulneración del desver: dificultad fija ${v.dificultad}`); }
+    }
+    const ciudad = ajusteTirada(this, clave, hab.atributo);
+    lista.push(...ciudad.notas);
     if (d.oscuridad) { const m = R.modificadorOscuridad(clave, ed); difFinal += m; lista.push(`Sin luz: ${sig(m)} a la dificultad`); }
 
     const dados = R.dadosDeTirada({
       base: baseDados, extra, proeza: Boolean(d.proeza), recuerdo: Boolean(d.recuerdo), recibidos: n(d.recibidos),
       sacrificados: n(d.sacrificados), penalizador: pen, prestados: n(d.prestados), tope: ed.topeDados
     });
+    const bonusFinal = bonus + ciudad.mod;
     if (Number.isFinite(ed.topeDados) && baseDados + extra + (d.proeza ? 1 : 0) + (d.recuerdo ? 2 : 0) + n(d.recibidos) - pen > ed.topeDados) lista.push(`Tope de ${ed.topeDados}D`);
 
     const resultado = await lanzar({
-      actor: this, token: this.token?.object, clave, etiqueta: etiqueta(clave), dados, atributo, bonus, dificultad: difFinal,
+      actor: this, token: this.token?.object, clave, etiqueta: etiqueta(clave), dados, atributo, bonus: bonusFinal, dificultad: difFinal,
       flavor: `${etiqueta(clave)} (${etiquetaAtributo(hab.atributo, cj) || "sin atributo"})`, notas: lista, ataque, opciones: { dadoProeza: Boolean(d.proeza) }
     });
     // «La experiencia es un grado»: un Recuerdo con éxito se conserva.
     if (pj && d.recuerdo && fx.recuerdoRepite && resultado.resultado.exito) {
       await this.update({ "system.recuerdo.usos": Math.max(0, n(this.system.recuerdo.usos) - 1), "system.recuerdo.usado": false });
     }
+    if (!omitirDesver && resultado && exigeDesver(this, hab.atributo)) await tiradaDesver(this);
     return resultado;
   }
 

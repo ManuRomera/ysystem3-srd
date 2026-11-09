@@ -21,6 +21,19 @@
       <button type="button" data-action="tortura"><i class="fa-solid fa-hand-fist"></i> Tortura</button>
       <button type="button" data-action="duelo"><i class="fa-solid fa-khanda"></i> Duelo</button>
     </div>
+    {{#if ciudad}}
+    <section class="ys-ciudad-panel" aria-label="La Ciudad">
+      <header><b><i class="fa-solid fa-city"></i> La Ciudad</b>{{#if ciudad.clivaje}}<span class="ys-chip clivaje n{{ciudad.nivel}}" data-tooltip="Espacio de la escena">{{ciudad.texto}}</span>{{/if}}</header>
+      <div class="ys-acciones">
+        {{#if ciudad.clivaje}}<button type="button" data-action="espacio"><i class="fa-solid fa-dice-d6"></i> Clivaje / espacio</button>{{/if}}
+        {{#if ciudad.deuda}}<button type="button" data-action="brechaAjena"><i class="fa-solid fa-scale-unbalanced"></i> Brecha ajena</button>{{/if}}
+        {{#if ciudad.erosion}}<button type="button" data-action="finEscena"><i class="fa-solid fa-battery-quarter"></i> Fin de escena</button>
+        <button type="button" data-action="noche"><i class="fa-solid fa-moon"></i> Noche</button>{{/if}}
+        {{#if ciudad.panico}}<button type="button" data-action="panicoBrecha"><i class="fa-solid fa-user-secret"></i> La Brecha aparece</button>{{/if}}
+        {{#if ciudad.huida}}<button type="button" data-action="huidaBrecha"><i class="fa-solid fa-person-running"></i> Huir de La Brecha</button>{{/if}}
+      </div>
+    </section>
+    {{/if}}
     <p class="ys-nota">Pánico y tortura actúan sobre los tokens <b>marcados como objetivo</b>; daño reglado, curación y tortura (verdugo) sobre el token <b>seleccionado</b>.</p>
 
     {{#if vacio}}<p class="ys-vacio">Todavía no hay PJ. Crea uno con el asistente del directorio de Actores.</p>{{/if}}
@@ -40,6 +53,7 @@
           {{#if perspicacia}}<span data-tooltip="Perspicacia">PER <b>{{perspicacia}}</b></span>{{/if}}
           <span class="ys-chip" data-tooltip="Proezas">★ {{proezas}}/{{inicial}}</span>
           {{#if xp}}<span class="ys-chip xp" data-tooltip="Experiencia por gastar">{{xp}} XP</span>{{/if}}
+          {{#if ciudad}}{{#if ciudad.ads}}<span class="ys-chip" data-tooltip="Adscripción">{{ciudad.ads}}</span>{{/if}}{{#if (gt ciudad.erosion -1)}}<span class="ys-chip ciudad-erosion" data-tooltip="Erosión perceptiva (solo el DJ la ve)">erosión {{ciudad.erosion}}</span>{{/if}}{{#if ciudad.deudas}}<button type="button" class="ys-chip ciudad-deuda" data-action="deuda" data-id="{{id}}" data-tooltip="Deudas perceptivas">deuda {{ciudad.deudas}}</button>{{/if}}{{/if}}
           {{#if leve}}<span class="ys-chip usado" data-tooltip="Defecto leve usado">leve ✓</span>{{/if}}
           {{#if recuerdo}}<span class="ys-chip usado" data-tooltip="Recuerdo usado">recuerdo ✓</span>{{/if}}
         </div>

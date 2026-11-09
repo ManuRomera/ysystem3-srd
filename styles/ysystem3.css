@@ -13,6 +13,7 @@ body[data-ys-tema="capa"] { --ys-p: #7a1f3a; --ys-a: #d4a13a; --ys-papel: #f4ead
 body[data-ys-tema="ciberpunk"] { --ys-p: #c0188f; --ys-a: #0fb8cb; --ys-papel: #f1e8f4; --ys-tinta: #0b0714; }
 body[data-ys-tema="terror"] { --ys-p: #3c4a5c; --ys-a: #c0392b; --ys-papel: #e7eaee; --ys-tinta: #0d1117; }
 body[data-ys-tema="dungeons"] { --ys-p: #7a2518; --ys-a: #c9902c; --ys-papel: #efdfb8; --ys-tinta: #1d130c; }
+body[data-ys-tema="ciudad"] { --ys-p: #7a2020; --ys-a: #5b8fa6; --ys-papel: #efe9dc; --ys-tinta: #0f1a21; }
 body[data-ys-tema="imserso"] { --ys-p: #2f7a45; --ys-a: #cf1a7e; --ys-papel: #f1f5ec; --ys-tinta: #121b14; }
 
 /* ---------- Tokens derivados (claro por defecto, oscuro con .theme-dark) ---------- */
@@ -389,3 +390,19 @@ body.ys-sin-movimiento .ysystem3 *, body.ys-sin-movimiento .ys-tc * { transition
 body.ys-sin-movimiento .ys-lupa { animation: none !important; }
 
 .ys-atributo.mal { border-color: var(--ys-peligro); box-shadow: 0 0 0 2px color-mix(in oklab, var(--ys-peligro) 30%, transparent); }
+
+/* ---------- La ciudad y la ciudad: dos ciudades en un mismo espacio ---------- */
+body[data-ys-tema="ciudad"] .ys-cab { background: linear-gradient(115deg, color-mix(in oklab, var(--ys-a) 28%, var(--ys-panel)) 0 49%, color-mix(in oklab, #a58f66 26%, var(--ys-panel)) 51% 100%); }
+body[data-ys-tema="ciudad"] .ys-cab::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, var(--ys-a) 0 49%, var(--ys-p) 49% 51%, #a58f66 51% 100%); }
+body[data-ys-tema="ciudad"] .ys-cab { position: relative; }
+.ys-ciudad-panel { margin: 8px 0 10px; padding: 8px 10px; border: 1px solid var(--ys-borde); border-left: 4px solid var(--ys-p); border-radius: 10px; background: var(--ys-panel); }
+.ys-ciudad-panel header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ys-ciudad-panel .ys-acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.ys-chip.clivaje { background: color-mix(in oklab, var(--ys-p) 18%, var(--ys-panel-2)); color: var(--ys-texto); }
+.ys-chip.clivaje.n1, .ys-chip.clivaje.n2 { background: var(--ys-aviso-claro); color: var(--ys-aviso); }
+.ys-chip.clivaje.n6 { background: color-mix(in oklab, var(--ys-ok) 20%, var(--ys-panel-2)); color: var(--ys-ok); }
+.ys-chip.ciudad-erosion { background: color-mix(in oklab, #a58f66 24%, var(--ys-panel-2)); }
+button.ys-chip.ciudad-deuda { border: 0; cursor: pointer; background: var(--ys-aviso-claro); color: var(--ys-aviso); }
+.ys-ciudad-ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0; padding: 6px 10px; border: 1px solid var(--ys-borde); border-left: 4px solid var(--ys-a); border-radius: 10px; background: var(--ys-panel); }
+.ys-ciudad-ficha .ys-campo { display: flex; align-items: center; gap: 6px; margin: 0; } .ys-ciudad-ficha .ys-campo select, .ys-ciudad-ficha .ys-erosion input { width: auto; min-width: 90px; } .ys-ciudad-ficha .ys-erosion input { width: 56px; }
+.ys-dado-k { opacity: 1; } .ys-dado.ys-dado-k { border-color: var(--ys-aviso); color: var(--ys-aviso); }

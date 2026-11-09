@@ -31,12 +31,13 @@ async function pintar(tarjeta) {
  * @param {Roll[]} [op.rolls]   Tiradas incluidas (respetan el modo de visibilidad del chat)
  * @param {object} [op.flujo]   {tipo, estado}: estado persistente de la tarjeta
  */
-export async function publicar(tarjeta, { actor, rolls, flujo, alias, token } = {}) {
+export async function publicar(tarjeta, { actor, rolls, flujo, alias, token, whisper } = {}) {
   const datos = {
     content: await pintar(tarjeta),
     speaker: actor ? ChatMessage.getSpeaker({ actor, token }) : ChatMessage.getSpeaker({ alias: alias ?? "Ysystem3 SRD" }),
     flags: flujo ? { [ID]: flujo } : {}
   };
+  if (whisper?.length) datos.whisper = whisper;
   if (rolls?.length) {
     datos.rolls = rolls;
     datos.sound = CONFIG.sounds.dice;

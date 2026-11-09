@@ -3,7 +3,7 @@
  * Todo el sistema pregunta aquí; nadie lee `game.settings` por su cuenta. El contexto se cachea y se invalida
  * al cambiar cualquier ajuste del sistema.
  */
-import { ID, VARIANTES, REGLAS_OPCIONALES, varianteDe, conjuntoDe } from "./config.mjs";
+import { ID, VARIANTES, REGLAS_OPCIONALES, HACKS_CIUDAD, varianteDe, conjuntoDe } from "./config.mjs";
 import { EDICIONES } from "./reglas.mjs";
 
 let cache = null;
@@ -19,7 +19,7 @@ export function contexto() {
   const conjunto = conjuntoDe(variante.conjunto);
   const edicion = conjunto.id === "srd" ? (EDICIONES[g("edicion")] ?? EDICIONES.y3) : EDICIONES.y3;
   const opciones = {};
-  for (const k of Object.keys(REGLAS_OPCIONALES)) opciones[k] = g(`regla_${k}`) || (g("reglasVariante") && variante.reglas.includes(k));
+  for (const k of Object.keys(REGLAS_OPCIONALES)) opciones[k] = g(`regla_${k}`) || (g("reglasVariante") && variante.reglas.includes(k)) || (g("paqueteCiudad") && HACKS_CIUDAD.includes(k));
   // En Ysystem3 «noquear» ya es regla oficial; solo la Edición Revisada necesita el hack.
   if (conjunto.id === "srd" && edicion.id === "y3") opciones.noquear = true;
   const poderesAjuste = g("poderes");
@@ -27,6 +27,8 @@ export function contexto() {
   cache = { claveVariante, variante, conjunto, edicion, opciones, poderes, proezaCritico: g("proezaCritico"), pulp: variante.pulp && conjunto.id === "srd" };
   return cache;
 }
+
+export const ciudadNombres = () => ({ A: game.settings.get(ID, "ciudadA") || "A", B: game.settings.get(ID, "ciudadB") || "B" });
 
 export const esSRD = () => contexto().conjunto.id === "srd";
 
@@ -65,6 +67,13 @@ export function registrarAjustes() {
   for (const [clave, r] of Object.entries(REGLAS_OPCIONALES)) {
     mundo(`regla_${clave}`, { name: `Regla opcional · ${r.label}`, hint: r.hint, type: Boolean, default: false });
   }
+  mundo("paqueteCiudad", {
+    name: "Paquete de reglas «La Ciudad»", hint: "Activa de una vez todos los hacks de «La ciudad y la ciudad» (Clivaje, desver, deuda y erosión perceptivas, La Brecha) en cualquier ambientación. También puedes activarlos uno a uno en «Regla opcional · La Ciudad…». Desactivado de forma predefinida.",
+    type: Boolean, default: false
+  });
+  mundo("ciudadA", { name: "La Ciudad · Nombre de la ciudad A", hint: "Cómo se llama la primera de las dos ciudades superpuestas.", type: String, default: "Besźel" });
+  mundo("ciudadB", { name: "La Ciudad · Nombre de la ciudad B", hint: "Cómo se llama la segunda ciudad.", type: String, default: "Ul Qoma" });
+  game.settings.register(ID, "clivaje", { scope: "world", config: false, type: Object, default: {}, onChange: () => { for (const app of foundry.applications.instances.values()) if (app.constructor?.name === "PanelDirector") app.render(); } });
   mundo("poderes", {
     name: "Magia o psiónica", hint: "Habilita la habilidad y los puntos de Poder del capítulo «Magia y poderes». «Según la ambientación» los activa en fantasía, ciencia ficción, ciberpunk y horror lovecraftiano.",
     type: String, default: "auto", choices: { auto: "Según la ambientación", ninguno: "Desactivada", magia: "Magia", psionica: "Psiónica" }

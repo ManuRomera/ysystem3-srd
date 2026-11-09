@@ -7,7 +7,8 @@ import { ActorSheetV2, ItemSheetV2, HandlebarsApplicationMixin } from "./compat.
 import { ConMemoria } from "./memoria.mjs";
 import { RUTA, HABILIDADES_PNJ, CLAVES_ATAQUE, etiquetaAtributo } from "./config.mjs";
 import * as R from "./reglas.mjs";
-import { contexto } from "./ajustes.mjs";
+import { contexto, ciudadNombres } from "./ajustes.mjs";
+import * as Ciudad from "./ciudad.mjs";
 import { ayuda } from "./ayuda.mjs";
 import { ARQUETIPOS } from "./arquetipos-data.mjs";
 import { pedirDatos } from "./dialogos.mjs";
@@ -199,7 +200,7 @@ export class HojaPersonaje extends HojaBase {
       guion: HojaPersonaje.#guion, poderMas: HojaPersonaje.#poderMas, poderMenos: HojaPersonaje.#poderMenos, descansar: HojaPersonaje.#descansar,
       arquetipo: HojaPersonaje.#arquetipo, creador: HojaPersonaje.#creador, mejorar: HojaPersonaje.#mejorar, xp: HojaPersonaje.#xp,
       nuevaSesion: HojaPersonaje.#nuevaSesion, nuevaAventura: HojaPersonaje.#nuevaAventura, salvacion: HojaPersonaje.#salvacion,
-      proezasLibres: HojaPersonaje.#proezasLibres, borrarManual: HojaPersonaje.#borrarManual
+      proezasLibres: HojaPersonaje.#proezasLibres, borrarManual: HojaPersonaje.#borrarManual, disciplinar: HojaPersonaje.#disciplinar
     }
   };
 
@@ -254,6 +255,8 @@ export class HojaPersonaje extends HojaBase {
       segmentos, estabilidadSeg: estabilidad, penalizador: s.penalizadorDados, atributos: this._grupos(a, { poder: true }),
       proezasPips: Array.from({ length: totalProezas }, (_, i) => ({ lleno: i < s.proezas.valor, extra: i >= s.proezas.inicial })),
       fijos, mods: s.efectivos.mods.notas, grupos: this._objetos(a), arquetipos,
+      conCiudad: Ciudad.ciudadActiva(), conDesver: Ciudad.hack("ciudadClivaje") || Ciudad.hack("ciudadDesver"), conErosion: Ciudad.hack("ciudadErosion"), conDeuda: Ciudad.hack("ciudadDeuda"),
+      esGM: game.user.isGM, ciudadA: ciudadNombres().A, ciudadB: ciudadNombres().B,
       conPanico: s.conPanico, conGuion: ed.puntoGuion && cj.id === "srd", conPoder: Boolean(ctx.poderes), conPulp: ctx.pulp,
       rfPendiente: false, rf: s.rf, rm: s.rm,
       edicionNombre: ed.nombre, tituloProezas: cj.recurso, textoRecuerdo: cj.recuerdo,
@@ -302,6 +305,7 @@ export class HojaPersonaje extends HojaBase {
     return d.tipo === "dano" ? this.document.perderEstabilidad(d.cantidad) : this.document.recuperarEstabilidad(d.cantidad);
   }
   static #guion() { return this.document.usarPuntoGuion(); }
+  static #disciplinar() { return Ciudad.disciplinar(this.document); }
   static #poderMas() { return this.document.update({ "system.poder.valor": Math.min(n(this.document.system.poder.max), n(this.document.system.poder.valor) + 1) }); }
   static #poderMenos() { return this.document.update({ "system.poder.valor": Math.max(0, n(this.document.system.poder.valor) - 1) }); }
   static #descansar() { return this.document.descansarPoder(); }

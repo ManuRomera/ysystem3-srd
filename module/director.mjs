@@ -5,8 +5,9 @@
 import { ApplicationV2, HandlebarsApplicationMixin } from "./compat.mjs";
 import { ConMemoria } from "./memoria.mjs";
 import { ID, RUTA } from "./config.mjs";
-import { contexto } from "./ajustes.mjs";
+import { contexto, ciudadNombres } from "./ajustes.mjs";
 import { publicar } from "./chat.mjs";
+import * as Ciudad from "./ciudad.mjs";
 import { lanzarPanico, resolverTortura, publicarDuelo, mostrar } from "./flujos.mjs";
 import { pedirDatos, confirmar } from "./dialogos.mjs";
 import { pintarRetratos } from "./retrato.mjs";
@@ -25,7 +26,7 @@ export class PanelDirector extends ConMemoria(HandlebarsApplicationMixin(Applica
     actions: {
       abrir: PanelDirector.#abrir, premiar: PanelDirector.#premiar, xp: PanelDirector.#xp, xpTodos: PanelDirector.#xpTodos, cita: PanelDirector.#cita,
       panico: PanelDirector.#panico, panicoPnj: PanelDirector.#panicoPnj, sesion: PanelDirector.#sesion, dia: PanelDirector.#dia, aventura: PanelDirector.#aventura,
-      tortura: PanelDirector.#tortura, duelo: PanelDirector.#duelo, danoRegla: PanelDirector.#danoRegla, curacion: PanelDirector.#curacion
+      tortura: PanelDirector.#tortura, duelo: PanelDirector.#duelo, espacio: PanelDirector.#espacio, brechaAjena: Ciudad.brechaAjena, finEscena: Ciudad.finDeEscena, noche: Ciudad.nocheDescanso, panicoBrecha: Ciudad.panicoBrecha, huidaBrecha: Ciudad.huidaBrecha, deuda: PanelDirector.#deuda, danoRegla: PanelDirector.#danoRegla, curacion: PanelDirector.#curacion
     }
   };
 
@@ -55,6 +56,7 @@ export class PanelDirector extends ConMemoria(HandlebarsApplicationMixin(Applica
         id: a.id, nombre: a.name, img: a.img, jugador: s.datos.jugador,
         salud: s.salud.valor, max: s.salud.max, pct: Math.max(0, Math.min(100, (100 * s.salud.valor) / Math.max(1, s.salud.max))), penal: s.penalizadorDados,
         estabilidad: s.estabilidad.valor, maxE: cj.tienePanico ? s.estabilidad.max : 0, pctE: Math.max(0, Math.min(100, (100 * s.estabilidad.valor) / Math.max(1, s.estabilidad.max))),
+        ciudad: Ciudad.ciudadActiva() ? { ads: s.ciudad.adscripcion ? ciudadNombres()[s.ciudad.adscripcion] : "", erosion: Ciudad.hack("ciudadErosion") ? s.ciudad.erosion : -1, deudas: Ciudad.hack("ciudadDeuda") ? s.ciudad.deudas.length : 0 } : null,
         proezas: s.proezas.valor, inicial: s.proezas.inicial, leve: s.defectos.leveUsado, recuerdo: s.recuerdo.usado, xp: s.xpDisponible, estados,
         agilidad: a.valorFijo("agilidad"), aplomo: a.valorFijo("aplomo"), perspicacia: cj.fijos.perspicacia ? a.valorFijo("perspicacia") : null
       };
@@ -62,8 +64,26 @@ export class PanelDirector extends ConMemoria(HandlebarsApplicationMixin(Applica
     return {
       pjs, vacio: !pjs.length, cj, conPanico: cj.tienePanico, edicion: ctx.edicion.nombre, variante: ctx.variante.label, pulp: ctx.pulp,
       reglas: Object.entries(ctx.opciones).filter(([, v]) => v).map(([k]) => k),
-      dias: game.settings.get(ID, "dias")
+      dias: game.settings.get(ID, "dias"),
+      ciudad: Ciudad.ciudadActiva() ? { ...Ciudad.resumenClivaje(), clivaje: Ciudad.hack("ciudadClivaje") || Ciudad.hack("ciudadDesver") || Ciudad.hack("ciudadErosion"), deuda: Ciudad.hack("ciudadDeuda"), erosion: Ciudad.hack("ciudadErosion"), panico: Ciudad.hack("ciudadPanico"), huida: Ciudad.hack("ciudadHuida") } : null
     };
+  }
+
+  static #espacio() { return Ciudad.dialogoEspacio(); }
+
+  /** Deudas perceptivas de un PJ: el DJ elige cómo se resuelve cada una. */
+  static async #deuda(ev, b) {
+    const a = game.actors.get(b.dataset.id);
+    const deudas = a?.system.ciudad.deudas ?? [];
+    if (!deudas.length) return ui.notifications.info("Sin deudas perceptivas.");
+    const d = await pedirDatos({
+      titulo: `Deudas perceptivas · ${a.name}`, intro: `<p>${deudas.map((x, i) => `${i + 1}. ${esc(x.texto)} (día ${x.dia})`).join("<br>")}</p>`,
+      filas: [
+        { nombre: "cual", tipo: "num", etiqueta: "Deuda nº", valor: 1, min: 1, max: deudas.length },
+        { nombre: "como", tipo: "sel", etiqueta: "Cómo se resuelve", valor: "denuncia", opciones: [{ valor: "denuncia", etiqueta: "Denuncia activa" }, { valor: "reciproca", etiqueta: "Denuncia recíproca" }, { valor: "cita", etiqueta: "La Brecha lo cita" }, { valor: "complice", etiqueta: "Plazo vencido: cómplice" }] }
+      ], ok: "Resolver"
+    });
+    if (d) await Ciudad.resolverDeuda(a, n(d.cual) - 1, d.como);
   }
 
   static #abrir(ev, b) { game.actors.get(b.dataset.id)?.sheet.render(true); }

@@ -33,6 +33,12 @@ import { claveAutomatismo } from "./reglas.mjs";
 
 const TODAS = "todas";
 
+/** Talentos que no son del SRD (de módulos de ambientación) pero tienen efecto mecánico. */
+export const EFECTOS_EXTRA = {
+  "experto-del-desver": { expertoDesver: true },
+  "transgresora-del-desver": { transgresoraDesver: true }
+};
+
 export const EFECTOS = {
   "seguro-de-si-mismo": { critProezas: 2 },
   "al-saber-le-llaman-suerte": { proezaRecupera: true },
@@ -94,11 +100,11 @@ export function efectosDe(actor) {
   const escrito = actor.system?.datos?.talento;
   if (escrito) {
     const c = clave(escrito);
-    for (const k of Object.keys(EFECTOS)) if (c.includes(k)) nombres.add(k);
+    for (const k of [...Object.keys(EFECTOS), ...Object.keys(EFECTOS_EXTRA)]) if (c.includes(k)) nombres.add(k);
   }
   const fx = { nombres: [...nombres] };
   for (const nombre of nombres) {
-    const e = EFECTOS[nombre];
+    const e = EFECTOS[nombre] ?? EFECTOS_EXTRA[nombre];
     if (!e) continue;
     for (const [k, v] of Object.entries(e)) {
       if (Array.isArray(v)) fx[k] = [...new Set([...(fx[k] ?? []), ...v])];

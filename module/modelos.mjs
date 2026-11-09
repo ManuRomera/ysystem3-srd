@@ -77,6 +77,7 @@ export class PersonajeData extends foundry.abstract.TypeDataModel {
       experiencia: new SchemaField({ total: entero(0, 0), gastada: entero(0, 0) }),
       poder: poder(),
       pulp: new SchemaField({ salvacionUsada: si() }),
+      ciudad: new SchemaField({ adscripcion: texto(), erosion: entero(0, 0), noches: entero(0, 0), exento: si(), deudas: new ArrayField(new ObjectField()) }),
       curaciones: new SchemaField({ dia: new ArrayField(texto()), dia3: new ArrayField(texto()), sesion: new ArrayField(texto()) }),
       valoresManual: new ObjectField(),
       usosTalentos: new ObjectField()

@@ -7,6 +7,17 @@ El versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [1.2.0] — 2026-11-09
+
+### Añadido
+- **Ambientación «La ciudad y la ciudad»** (Walhalla Ediciones) con su estilo propio (granate, azul acero y arena, y cabecera partida en dos ciudades) y sus reglas recomendadas.
+- **Paquete de reglas «La Ciudad»**, activable de golpe o regla a regla en cualquier ambientación (todo desactivado de forma predefinida): tirada de Clivaje y espacio de la escena, vulneración del desver, tiradas de desver (con repetición por proeza), deuda perceptiva, erosión perceptiva (marcador privado del DJ), pánico ante La Brecha y huida de La Brecha con acciones especiales y ventaja ontológica.
+- Sección **La Ciudad** en el Panel del DJ y adscripción, «Disciplinar la mirada» y erosión (solo DJ) en la ficha del PJ.
+- Talentos con efecto: «Experto del desver» y «Transgresora del desver».
+- Lupa también en las imágenes de los diarios.
+
+---
+
 ## [1.1.5] — 2026-10-25
 
 ### Cambiado

@@ -5,7 +5,7 @@
 # Ysystem3 SRD para Foundry VTT
 
 **Todo el reglamento de Ysystem3 automatizado: proezas, defectos, Recuerdo cuando…, combate con ráfagas y noquear, Salud y Estabilidad con umbrales, pánico, persecuciones, curación, Experiencia y magia.**
-Dos ediciones (Ysystem3 y Edición Revisada), nueve ambientaciones y el SRD completo en el compendio.
+Dos ediciones (Ysystem3 y Edición Revisada), diez ambientaciones y el SRD completo en el compendio.
 
   <a href="https://github.com/ManuRomera"><img alt="Manu Romera · Digital RPG Design" src="https://raw.githubusercontent.com/ManuRomera/ManuRomera/main/badges/mr-firma.svg" height="28"></a>
   <a href="https://github.com/ManuRomera/ysystem3-srd/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ManuRomera/ysystem3-srd?include_prereleases&style=for-the-badge&color=2a3b78&label=release"></a>
@@ -76,18 +76,22 @@ https://github.com/ManuRomera/ysystem3-srd/releases/latest/download/system.json
 
 Cobertura completa y qué queda a decisión de la mesa: [`docs/AUDITORIA.md`](docs/AUDITORIA.md).
 
-## Dos ediciones, nueve ambientaciones
+## Dos ediciones, diez ambientaciones
 
 En **Configuración → Ajustes del sistema**:
 
 - **Edición:** *Ysystem3 (SRD 2026)* o *Edición Revisada (2023)*. Cambian el daño de las armas largas, los explosivos, la curación, el tope de 5D, el punto de guion y otras cifras.
-- **Ambientación:** SRD base, **Anexo Pulp**, fantasía heroica, ciencia ficción, **horror lovecraftiano**, capa y espada, ciberpunk, terror contemporáneo, **IMSERSO to the Limit** y **Dungeons & Yayos**. Las dos últimas cambian de verdad las reglas (atributos, habilidades, Nervio/Bemoles, Jamacuco); las demás activan los *hacks* que el libro recomienda para cada género.
+- **Ambientación:** SRD base, **Anexo Pulp**, fantasía heroica, ciencia ficción, **horror lovecraftiano**, capa y espada, ciberpunk, terror contemporáneo, **La ciudad y la ciudad**, **IMSERSO to the Limit** y **Dungeons & Yayos**. Las dos últimas cambian de verdad las reglas (atributos, habilidades, Nervio/Bemoles, Jamacuco); las demás activan los *hacks* que el libro recomienda para cada género.
 
 <p align="center">
   <img src="docs/img/tema-lovecraft.png" alt="Horror lovecraftiano" width="32%">
   <img src="docs/img/tema-ciberpunk.png" alt="Ciberpunk" width="32%">
   <img src="docs/img/tema-capaEspada.png" alt="Capa y espada" width="32%">
 </p>
+
+### Paquete de reglas «La Ciudad»
+
+Los *hacks* de **La ciudad y la ciudad** (Walhalla Ediciones) se pueden activar en cualquier ambientación, todos a la vez con **Paquete de reglas «La Ciudad»** o uno a uno en *Regla opcional · La Ciudad…* (todos desactivados de forma predefinida): Clivaje por escena (penalizadores de DES y PER, el triple en la ciudad ajena), vulneración del desver, tiradas de desver con repetición por proeza, deuda y erosión perceptivas, pánico ante La Brecha y huida de La Brecha con ventaja ontológica. El Panel del DJ añade una sección **La Ciudad** con las acciones de mesa, y la ficha, la adscripción de cada PJ.
 
 ## Para el DJ
 

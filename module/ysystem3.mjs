@@ -17,6 +17,7 @@ import { escucharChat, publicar } from "./chat.mjs";
 import { lanzarPanico } from "./flujos.mjs";
 import { registrarAccesibilidad } from "./accesibilidad.mjs";
 import { registrarLupa } from "./lupa.mjs";
+import * as Ciudad from "./ciudad.mjs";
 import { pintarRetratos, repintarRetratos } from "./retrato.mjs";
 import { ARQUETIPOS } from "./arquetipos-data.mjs";
 
@@ -52,7 +53,7 @@ Hooks.once("init", () => {
     rollSkill: (id, clave) => game.actors.get(id)?.tirarHabilidad(clave),
     rollResistenciaFisica: id => game.actors.get(id)?.tirarResistencia("fisica"),
     openCharacterCreator: o => (o?.type === "pnj" ? crearPnj() : abrirCreador()), abrirCreador, crearPnj,
-    abrirPanel: () => PanelDirector.abrir(), lanzarPanico, contexto
+    abrirPanel: () => PanelDirector.abrir(), lanzarPanico, contexto, ciudad: Ciudad
   };
   game.ysystem = game.ysystem3Srd;
   game.imserso = game.ysystem3Srd;
