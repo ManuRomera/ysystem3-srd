@@ -7,6 +7,12 @@ El versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [1.2.1] - 2026-12-16
+
+### Corregido
+
+- Con el candado abierto, el clic en los puntos de una habilidad vuelve a cambiar los dados (PJ y PNJ) en lugar de abrir la tirada.
+
 ## [1.2.0] — 2026-11-09
 
 ### Añadido

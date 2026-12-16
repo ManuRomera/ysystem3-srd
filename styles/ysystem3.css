@@ -199,7 +199,8 @@ span.ys-retrato-btn { cursor: default; }
 .ys-hab .pips { display: inline-flex; gap: 3px; }
 .pip { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ys-borde); box-sizing: border-box; display: inline-block; }
 .pip.on { background: var(--ys-prim); border-color: var(--ys-prim); } .pip.extra { background: var(--ys-a); border-color: var(--ys-a); }
-.editando .pip { cursor: pointer; outline: 1px dashed var(--ys-aviso); outline-offset: 2px; }
+/* Foundry anula los clics de los hijos de un botón (button > *): con el candado abierto el punto los recupera. */
+.editando .pip { pointer-events: auto; cursor: pointer; outline: 1px dashed var(--ys-aviso); outline-offset: 2px; }
 .ys-hab .tot { min-width: 42px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ys-prim); }
 .ys-nota { margin: 10px 0 0; padding: 7px 12px; background: var(--ys-panel-2); border-radius: 10px; color: var(--ys-suave); font-size: .84em; line-height: 1.45; }
 .ys-nota b { color: var(--ys-texto); }
