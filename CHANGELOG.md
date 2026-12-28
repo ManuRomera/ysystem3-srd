@@ -7,6 +7,11 @@ El versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [1.2.2] - 2026-12-28
+
+### Corregido
+- **Los permisos de la mesa ya no se pueden saltar.** Un jugador solo puede cambiar a través del DJ las tarjetas de chat de su propio personaje: ya no puede anular el daño de otros ni redirigirlo.
+
 ## [1.2.1] - 2026-12-16
 
 ### Corregido

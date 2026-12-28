@@ -452,8 +452,9 @@ export async function lanzarPanico(objetivos, { dados, habituado = false, repeti
 }
 
 registrarMutador("panico-refuerzo", (s, { uuid, puntos }) => {
-  const o = s.objetivos.find(x => x.uuid === uuid);
-  if (!o || s.caras) return;
+  const o = s.objetivos?.find(x => x.uuid === uuid);
+  puntos = Math.floor(n(puntos));
+  if (!o || s.caras || puntos < 1) return;
   o.proezas += puntos;
   o.aplomoTotal = R.aplomoPanico({ aplomo: o.aplomoBase, habituado: s.habituado, proezas: o.proezas });
 });
@@ -497,7 +498,7 @@ registrarAccion("panico-tirar", async ({ mensaje, estado: s }) => {
 });
 
 registrarMutador("panico-aplicado", (s, { uuid }) => {
-  const o = s.objetivos.find(x => x.uuid === uuid);
+  const o = s.objetivos?.find(x => x.uuid === uuid);
   if (o?.estado === "pendiente") o.estado = "aplicado";
 });
 
